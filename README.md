@@ -5,11 +5,12 @@ defines functions only; it does not change global compiler settings or create bu
 
 ## Use from a source checkout
 
-Add CMakeSupport as a submodule or point to an existing checkout, then include the modules:
+Add CMakeSupport as a submodule or point to an existing checkout, then include the modules
+from its source directory:
 
 ```cmake
-include("${CMAKE_CURRENT_LIST_DIR}/cmake/CMakeSupport/cmake/DependencyResolver.cmake")
-include("${CMAKE_CURRENT_LIST_DIR}/cmake/CMakeSupport/cmake/GitMetadata.cmake")
+include("${CMAKESUPPORT_SOURCE_DIR}/cmake/DependencyResolver.cmake")
+include("${CMAKESUPPORT_SOURCE_DIR}/cmake/GitMetadata.cmake")
 ```
 
 `cmakesupport_resolve_dependency()` checks existing targets, an optional source directory,

@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.24)
 project(CMakeSupport VERSION 1.0.0 LANGUAGES NONE)
 
 include(CMakePackageConfigHelpers)
+if(NOT DEFINED CMAKE_INSTALL_LIBDIR)
+    set(CMAKE_INSTALL_LIBDIR "lib" CACHE PATH "Install directory for libraries and CMake packages")
+endif()
 include(GNUInstallDirs)
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/DependencyResolver.cmake")
