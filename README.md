@@ -5,13 +5,14 @@ defines functions only; it does not change global compiler settings or create bu
 
 ## Use from a source checkout
 
-Add CMakeSupport as a submodule or point to an existing checkout, then include the modules
-from its source directory:
+Consumers that vendor CMakeSupport can include its modules directly by path:
 
 ```cmake
-include("${CMAKESUPPORT_SOURCE_DIR}/cmake/DependencyResolver.cmake")
-include("${CMAKESUPPORT_SOURCE_DIR}/cmake/GitMetadata.cmake")
+include("<CMakeSupport checkout>/cmake/DependencyResolver.cmake")
+include("<CMakeSupport checkout>/cmake/GitMetadata.cmake")
 ```
+
+Reusable projects should prefer `find_package()` and fetch CMakeSupport when it is not installed.
 
 `cmakesupport_resolve_dependency()` checks existing targets, an optional source directory,
 `find_package()`, then `FetchContent`. Supply the complete target set that the consumer needs.
@@ -21,6 +22,8 @@ a public CMake cache `PATH`; `SOURCE_DIR_DEFAULT` sets its initial value.
 `cmakesupport_get_git_short_hash()` and `cmakesupport_get_git_revision_count()` accept an
 optional `WORKING_DIRECTORY`. They set the output variable to an empty string when Git
 metadata is unavailable so the consuming project can choose its own fallback or error.
+`cmakesupport_get_git_commit_metadata()` returns the full commit hash and committer date
+in ISO 8601 format using the same fallback convention.
 Revision count reflects the history available in the local checkout, so shallow clones may
 return a partial count.
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(CMakeSupport VERSION 1.0.0 LANGUAGES NONE)
+project(CMakeSupport VERSION 1.1.0 LANGUAGES NONE)
 
 include(CMakePackageConfigHelpers)
 if(NOT DEFINED CMAKE_INSTALL_LIBDIR)
